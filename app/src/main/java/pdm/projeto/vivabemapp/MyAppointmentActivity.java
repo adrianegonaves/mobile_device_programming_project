@@ -27,6 +27,7 @@ public class MyAppointmentActivity extends AppCompatActivity {
     ListView mLvAppointments;
     LinearLayout mLlEmptyAppointments;
     LinearLayout mCustomBottomNav;
+    TextView mTvUserName;
 
     View.OnClickListener mBtnHandler = new View.OnClickListener() {
         @Override
@@ -96,6 +97,7 @@ public class MyAppointmentActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         showAppointments();
+        mTvUserName.setText(mUtil.nomeDoPerfil());
     }//onResume
 
     void init() {
@@ -108,12 +110,14 @@ public class MyAppointmentActivity extends AppCompatActivity {
         mLvAppointments = findViewById(R.id.idLvAppointments);
         mLlEmptyAppointments = findViewById(R.id.idLlEmptyAppointments);
         mCustomBottomNav = findViewById(R.id.idCustomBottomNav);
+        mTvUserName = findViewById(R.id.idTvUserName);
+
 
         Object[] aRelevant = {
                 mTvCurrentDate, mBtnScheduleAppointment,
                 mBtnEmptySchedule, mLvAppointments,
                 mLlEmptyAppointments,
-                mCustomBottomNav
+                mCustomBottomNav, mTvUserName
         };
 
         for (Object o : aRelevant) {
@@ -126,6 +130,9 @@ public class MyAppointmentActivity extends AppCompatActivity {
                 return;
             }
         }
+
+        // mostra a data atual
+        mTvCurrentDate.setText(mUtil.dataDeHoje());
 
         mBtnScheduleAppointment.setOnClickListener(mBtnHandler);
         mBtnEmptySchedule.setOnClickListener(mBtnHandler);

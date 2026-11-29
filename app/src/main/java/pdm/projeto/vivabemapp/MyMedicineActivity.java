@@ -33,6 +33,7 @@ public class MyMedicineActivity extends AppCompatActivity {
     Button mBtnTakeMedicine;
     ImageButton mIbDeleteMedicine;
     LinearLayout mCustomBottomNav;
+    TextView mTvUserName;
 
     ActivityResultLauncher<Intent> arlForAddMedicine =
             registerForActivityResult(
@@ -109,6 +110,11 @@ public class MyMedicineActivity extends AppCompatActivity {
             mBtnTakeMedicine.setText(pData.getStringExtra(AddMedicineActivity.KEY_TIME));
         }
     }//receiveMedicine
+    @Override
+    protected void onResume() {
+        super.onResume();
+        mTvUserName.setText(mUtil.nomeDoPerfil());
+    }//onResume
 
     void init () {
         mUtil = new VivaBemUtil(this);
@@ -121,13 +127,15 @@ public class MyMedicineActivity extends AppCompatActivity {
         mBtnTakeMedicine = findViewById(R.id.idBtnTakeMedicine);
         mIbDeleteMedicine = findViewById(R.id.idIbDeleteMedicine);
         mCustomBottomNav = findViewById(R.id.idCustomBottomNav);
+        mTvUserName = findViewById(R.id.idTvUserName);
+
 
 
         Object[] aRelevant = {
                 mTvCurrentDate, mBtnAddMedicine,
                 mCardMedication, mTvMedicineTime, mTvMedicineDosage,
                 mBtnTakeMedicine, mIbDeleteMedicine,
-                mCustomBottomNav
+                mCustomBottomNav, mTvUserName
         };
         for (Object o : aRelevant) {
             if (o == null) {
@@ -139,6 +147,8 @@ public class MyMedicineActivity extends AppCompatActivity {
                 return;
             }
         }
+        // mostra a data atual
+        mTvCurrentDate.setText(mUtil.dataDeHoje());
 
         BottomNav.setup(this, mCustomBottomNav, R.id.idNavMedicines);
         mBtnAddMedicine.setOnClickListener(mBtnHandler);

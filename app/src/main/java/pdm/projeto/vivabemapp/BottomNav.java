@@ -43,6 +43,7 @@ public class BottomNav {
                     boolean bHome = itemId == R.id.idNavHome;
                     boolean bMedicines = itemId == R.id.idNavMedicines;
                     boolean bAppointments = itemId == R.id.idNavAppointments;
+                    boolean bProfile = itemId == R.id.idNavProfile;
 
                     if (bSame) {
                         return;
@@ -57,6 +58,9 @@ public class BottomNav {
                     }
                     if (bAppointments) {
                         destino = MyAppointmentActivity.class;
+                    }
+                    if (bProfile) {
+                        destino = MyProfileActivity.class;
                     }
 
                     if (destino != null) {

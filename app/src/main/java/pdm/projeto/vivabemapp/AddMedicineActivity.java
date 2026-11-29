@@ -45,6 +45,8 @@ public class AddMedicineActivity extends AppCompatActivity {
     MaterialCardView mCardDose;
     TextView mTvDoseValue;
     LinearLayout mCustomBottomNav;
+    TextView mTvCurrentDate;
+    TextView mTvUserName;
 
     int default_year, default_month, default_day;
     int default_hour = 8;
@@ -280,6 +282,12 @@ public class AddMedicineActivity extends AppCompatActivity {
         init();
     }//onCreate
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        mTvUserName.setText(mUtil.nomeDoPerfil());
+    }//onResume
+
     void init() {
         mUtil = new VivaBemUtil(this);
         initDefaults();
@@ -296,6 +304,8 @@ public class AddMedicineActivity extends AppCompatActivity {
         mTvDoseValue = findViewById(R.id.idTvDoseValue);
         mBtnSaveMedicine = findViewById(R.id.idBtnSaveMedicine);
         mCustomBottomNav = findViewById(R.id.idCustomBottomNav);
+        mTvCurrentDate = findViewById(R.id.idTvCurrentDate);
+        mTvUserName = findViewById(R.id.idTvUserName);
 
         Object[] aRelevant = {
                 mEtMedicineName, mEtMedicineNote,
@@ -304,7 +314,7 @@ public class AddMedicineActivity extends AppCompatActivity {
                 mCardFrequency, mTvFrequencyValue,
                 mCardDose, mTvDoseValue,
                 mBtnSaveMedicine,
-                mCustomBottomNav
+                mCustomBottomNav, mTvCurrentDate, mTvUserName
         };
 
         for (Object o : aRelevant) {
@@ -318,6 +328,8 @@ public class AddMedicineActivity extends AppCompatActivity {
             }
         }
 
+        // mostra a data atual
+        mTvCurrentDate.setText(mUtil.dataDeHoje());
         mCardDate.setOnClickListener(mBtnHandler);
         mCardTime.setOnClickListener(mBtnHandler);
         mCardFrequency.setOnClickListener(mBtnHandler);

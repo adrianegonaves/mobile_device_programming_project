@@ -31,6 +31,7 @@ public class MainActivity extends AppCompatActivity {
     Button mBtnTakeMedicine;
     MaterialCardView mCardAppointment;
     TextView mTvMedicineCounter;
+    TextView mTvUserName;
 
     // barra de navegação nativa
     LinearLayout mCustomBottomNav;
@@ -162,6 +163,11 @@ public class MainActivity extends AppCompatActivity {
         init();
 
     } // onCreate
+    @Override
+    protected void onResume() {
+        super.onResume();
+        mTvUserName.setText(mUtil.nomeDoPerfil());
+    }//onResume
 
 
     // padrão init
@@ -179,6 +185,7 @@ public class MainActivity extends AppCompatActivity {
         mCardAppointment = findViewById(R.id.idCardAppointment);
         mTvMedicineCounter = findViewById(R.id.idTvMedicineCounter);
         mCustomBottomNav = findViewById(R.id.idCustomBottomNav);
+        mTvUserName = findViewById(R.id.idTvUserName);
 
 
         Object[] aRelevant = {
@@ -186,7 +193,7 @@ public class MainActivity extends AppCompatActivity {
                 mCardMedication, mRbMedicineCheck,
                 mTvMedicineTime, mTvMedicineName, mTvMedicineDosage,
                 mBtnTakeMedicine, mCardAppointment, mTvMedicineCounter,
-                mCustomBottomNav,
+                mCustomBottomNav, mTvUserName
         };
 
         for (Object o : aRelevant) {
@@ -199,6 +206,8 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
         }
+        // mostra a data atual
+        mTvCurrentDate.setText(mUtil.dataDeHoje());
 
         // definição dos comportamentos (listeners)
         mBtnEmergency.setOnClickListener(mBtnClickHandler);
