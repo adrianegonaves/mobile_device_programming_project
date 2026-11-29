@@ -1,3 +1,4 @@
+// VivaBemUtil.java
 package pdm.projeto.vivabemapp;
 import java.util.Calendar;
 
@@ -10,17 +11,22 @@ public class VivaBemUtil {
 
     public VivaBemUtil(Activity pA){
         this.mB = pA;
-    }//
+    }//VivaBemUtil
 
     public void fb(String pMsg){
         Toast t = Toast.makeText(
-                this.mB, // context
-                pMsg, // message
-                Toast.LENGTH_SHORT // duration
+                this.mB, // contexto
+                pMsg, // mensagem
+                Toast.LENGTH_SHORT // duração
         );
         t.show();
     }//fb
 
+    /*
+    nomes do dia e do mês em português
+    Calendar.DAY_OF_WEEK começa em 1 (domingo)
+    Calendar.MONTH começa em 0
+     */
     public String dataDeHoje() {
         String[] dias = {
                 "",
@@ -51,6 +57,10 @@ public class VivaBemUtil {
         );
     }//dataDeHoje
 
+    /*
+    o nome gravado em tperfil
+    se essa linha não existir, usa a string user_name
+     */
     public String nomeDoPerfil() {
         DBPerfil db = new DBPerfil(this.mB);
         Perfil p = db.selectPerfil();
@@ -60,5 +70,4 @@ public class VivaBemUtil {
         }
         return this.mB.getString(R.string.user_name);
     }//nomeDoPerfil
-
-}
+}//class VivaBemUtil

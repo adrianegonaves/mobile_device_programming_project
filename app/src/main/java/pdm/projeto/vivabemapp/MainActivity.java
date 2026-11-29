@@ -1,6 +1,14 @@
+// MainActivity.java
 package pdm.projeto.vivabemapp;
 
+import android.app.NotificationManager;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -17,122 +25,99 @@ import androidx.core.view.WindowInsetsCompat;
 import com.google.android.material.card.MaterialCardView;
 
 import java.util.ArrayList;
-import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
     // membros de dados
     TextView mTvCurrentDate;
     Button mBtnEmergency;
-    MaterialCardView mCardMedication;
-    RadioButton mRbMedicineCheck;
-    TextView mTvMedicineTime;
-    TextView mTvMedicineName;
-    TextView mTvMedicineDosage;
-    Button mBtnTakeMedicine;
+    LinearLayout mLlMedicinesToday;
     MaterialCardView mCardAppointment;
+    TextView mTvAppointmentAlert;
+    TextView mTvAppointmentDetails;
+    TextView mTvAppointmentLocation;
     TextView mTvMedicineCounter;
     TextView mTvUserName;
+    DBMedicamentos mDB;
+    DBConsultas mDBConsultas;
 
-    // barra de navegação nativa
     LinearLayout mCustomBottomNav;
 
     VivaBemUtil mUtil;
+    AgendaAlarme mAgenda;
+    boolean mJaPediuAlarme;
 
-    // variável para controlar o estado do remédio de teste
-    boolean mIsTomado = false;
+    ArrayList<Medicamento> mLista;
 
-    // lista de dados fictícios
-    List<Medicamento> mListaMedicamentosMock;
-
-    // manipuladores de eventos
     View.OnClickListener mBtnClickHandler = new View.OnClickListener() {
         @Override
         public void onClick(View pView) {
             boolean bBtnEmergency = pView.getId() == R.id.idBtnEmergency;
-            boolean bBtnPlaySound = pView.getId() == R.id.idBtnTakeMedicine;
-
             if (bBtnEmergency) {
                 actionEmergency();
-            } else if (bBtnPlaySound) {
-                actionTakeMedicine();
             }
-        } // onClick
-    }; // mBtnClickHandler
+        }
+    };//mBtnClickHandler
 
     void actionEmergency() {
         String msg = String.format(
                 "Botão de emergência clicado"
         );
         mUtil.fb(msg);
-    }
+    }//actionEmergency
 
-    void actionTakeMedicine() {
-        // 1. Inverte o estado booleano local
-        mIsTomado = !mIsTomado;
+    void actionTakeMedicine(Medicamento pM) {
+        boolean bNext = !pM.mTomado;
+        mDB.updateTomado(pM.mId, bNext);
+        mLista = mDB.selectAllMedicamentos();
+        mostrarRemedioHoje();
 
-        // 2. Sincroniza o estado no objeto da lista mock
-        if (mListaMedicamentosMock != null && !mListaMedicamentosMock.isEmpty()) {
-            mListaMedicamentosMock.get(0).mTomado = mIsTomado;
-        }
-
-        // 3. Atualiza os componentes visuais do card e o contador no topo
-        atualizarEstadoRemedio();
-        atualizarContador();
-
-        // 4. Feedback visual via Toast
-        if (mIsTomado) {
+        if (bNext) {
             mUtil.fb("Medicamento marcado como TOMADO!");
         } else {
             mUtil.fb("Medicamento desmarcado!");
         }
-    }
+    }//actionTakeMedicine
 
-    void atualizarEstadoRemedio() {
-        if (mIsTomado) {
-            String textPlayMedicatioCheck = ContextCompat.getString(this, R.string.play_medication_check);
-            mBtnTakeMedicine.setText(textPlayMedicatioCheck);
+    void aplicarEstado(View pRow, Medicamento pM) {
+        MaterialCardView card = (MaterialCardView) pRow;
+        RadioButton rb = pRow.findViewById(R.id.idRbMedicineCheck);
+        Button btn = pRow.findViewById(R.id.idBtnTakeMedicine);
 
+        boolean bTomado = pM.mTomado;
+        if (bTomado) {
+            btn.setText(R.string.play_medication_check);
             int corVerde = ContextCompat.getColor(this, R.color.accents_green);
             int corVerdeClaro = ContextCompat.getColor(this, R.color.accents_green_claro);
-
-            mBtnTakeMedicine.setBackgroundTintList(android.content.res.ColorStateList.valueOf(corVerde));
-
-            mCardMedication.setCardBackgroundColor(corVerdeClaro);
-            mCardMedication.setStrokeColor(corVerde);
-
-            mRbMedicineCheck.setChecked(true);
-            mRbMedicineCheck.setButtonDrawable(R.drawable.outline_check_circle_24);
-            mRbMedicineCheck.setBackground(null);
-
-        } else {
-            mBtnTakeMedicine.setText(R.string.play_medication_sound);
-
-            int corTextoPadrao = ContextCompat.getColor(this, R.color.white);
-            int corPrimary = ContextCompat.getColor(this, R.color.primary);
-            int corGrey_3 = ContextCompat.getColor(this, R.color.grey_3);
-
-            mBtnTakeMedicine.setBackgroundTintList(android.content.res.ColorStateList.valueOf(corPrimary));
-
-            mBtnTakeMedicine.setTextColor(corTextoPadrao);
-            mCardMedication.setCardBackgroundColor(corTextoPadrao);
-            mCardMedication.setStrokeColor(corGrey_3);
-
-            mRbMedicineCheck.setChecked(false);
-            mRbMedicineCheck.setButtonDrawable(R.drawable.outline_circle_24);
-            mRbMedicineCheck.setBackground(null);
+            btn.setBackgroundTintList(android.content.res.ColorStateList.valueOf(corVerde));
+            card.setCardBackgroundColor(corVerdeClaro);
+            card.setStrokeColor(corVerde);
+            rb.setChecked(true);
+            rb.setButtonDrawable(R.drawable.outline_check_circle_24);
+            return;
         }
-    }
+
+        btn.setText(R.string.play_medication_sound);
+        int corBranco = ContextCompat.getColor(this, R.color.white);
+        int corPrimary = ContextCompat.getColor(this, R.color.primary);
+        int corGrey = ContextCompat.getColor(this, R.color.grey_3);
+        btn.setBackgroundTintList(android.content.res.ColorStateList.valueOf(corPrimary));
+        btn.setTextColor(corBranco);
+        card.setCardBackgroundColor(corBranco);
+        card.setStrokeColor(corGrey);
+        rb.setChecked(false);
+        rb.setButtonDrawable(R.drawable.outline_circle_24);
+    }//aplicarEstado
 
     void atualizarContador() {
-        if (mListaMedicamentosMock == null || mListaMedicamentosMock.isEmpty()) {
+        if (mLista == null || mLista.isEmpty()) {
             mTvMedicineCounter.setText("0 de 0");
             return;
         }
 
-        int totalMedicamentos = mListaMedicamentosMock.size();
+        int totalMedicamentos = mLista.size();
         int tomados = 0;
 
-        for (Medicamento med : mListaMedicamentosMock) {
+        for (Medicamento med : mLista) {
             if (med.mTomado) {
                 tomados++;
             }
@@ -140,7 +125,72 @@ public class MainActivity extends AppCompatActivity {
 
         String textoContador = tomados + " de " + totalMedicamentos;
         mTvMedicineCounter.setText(textoContador);
-    }
+    }//atualizarContador
+
+    /*
+    um cartão por linha de tmedicamentos
+     */
+    void mostrarRemedioHoje() {
+        boolean bReady = mLista != null && mLlMedicinesToday != null;
+        if (!bReady) {
+            return;
+        }
+
+        mLlMedicinesToday.removeAllViews();
+        atualizarContador();
+
+        boolean bEmpty = mLista.isEmpty();
+        if (bEmpty) {
+            return;
+        }
+
+        LayoutInflater linf = LayoutInflater.from(this);
+        for (final Medicamento med : mLista) {
+            View row = linf.inflate(R.layout.item_medicine_today, mLlMedicinesToday, false);
+            TextView tvHora = row.findViewById(R.id.idTvMedicineTime);
+            TextView tvNome = row.findViewById(R.id.idTvMedicineName);
+            TextView tvDose = row.findViewById(R.id.idTvMedicineDosage);
+            Button btnTomar = row.findViewById(R.id.idBtnTakeMedicine);
+
+            tvHora.setText(med.mHora);
+            tvNome.setText(med.mNome);
+            tvDose.setText(med.mDosagem);
+            aplicarEstado(row, med);
+
+            btnTomar.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View pView) {
+                    boolean bTake = pView.getId() == R.id.idBtnTakeMedicine;
+                    if (bTake) actionTakeMedicine(med);
+                }
+            });
+            mLlMedicinesToday.addView(row);
+        }
+    }//mostrarRemedioHoje
+
+    /*
+    a primeira consulta preenche o cartão
+    uma lista vazia esconde-o
+     */
+    void mostrarConsultaHoje() {
+        boolean bReady = mDBConsultas != null && mCardAppointment != null;
+        if (!bReady) {
+            return;
+        }
+
+        ArrayList<Consulta> a = mDBConsultas.selectAllConsultas();
+        boolean bEmpty = a.isEmpty();
+        if (bEmpty) {
+            mCardAppointment.setVisibility(View.GONE);
+            return;
+        }
+
+        Consulta c = a.get(0);
+        mCardAppointment.setVisibility(View.VISIBLE);
+        mTvAppointmentAlert.setText(c.mSpecialty);
+        mTvAppointmentDetails.setText(c.mWhen);
+        mTvAppointmentLocation.setText(c.mPlace);
+    }//mostrarConsultaHoje
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -161,38 +211,71 @@ public class MainActivity extends AppCompatActivity {
         );
 
         init();
+    }//onCreate
 
-    } // onCreate
     @Override
     protected void onResume() {
         super.onResume();
         mTvUserName.setText(mUtil.nomeDoPerfil());
+        mLista = mDB.selectAllMedicamentos();
+        mostrarRemedioHoje();
+        mostrarConsultaHoje();
+        mAgenda.agendarTodos();
+        pedirPermissoesDoAlarme();
     }//onResume
 
+    void pedirPermissoesDoAlarme() {
+        if (mJaPediuAlarme) return;
+        mJaPediuAlarme = true;
 
-    // padrão init
+        boolean bApi33 = Build.VERSION.SDK_INT >= 33;
+        if (bApi33) {
+            boolean bTem = ContextCompat.checkSelfPermission(
+                    this,
+                    android.Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED;
+            if (!bTem) {
+                requestPermissions(
+                        new String[]{android.Manifest.permission.POST_NOTIFICATIONS},
+                        1
+                );
+            }
+        }
+
+        boolean bApi34 = Build.VERSION.SDK_INT >= 34;
+        if (bApi34) {
+            NotificationManager nm = getSystemService(NotificationManager.class);
+            boolean bTelaCheia = nm.canUseFullScreenIntent();
+            if (!bTelaCheia) {
+                Intent i = new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT);
+                i.setData(Uri.parse("package:" + getPackageName()));
+                startActivity(i);
+            }
+        }
+    }//pedirPermissoesDoAlarme
+
     void init() {
         mUtil = new VivaBemUtil(this);
-        // inicialização dos membros de dados
+        mDB = new DBMedicamentos(this);
+        mDBConsultas = new DBConsultas(this);
+        mAgenda = new AgendaAlarme(this);
+
         mTvCurrentDate = findViewById(R.id.idTvCurrentDate);
         mBtnEmergency = findViewById(R.id.idBtnEmergency);
-        mCardMedication = findViewById(R.id.idCardMedication);
-        mRbMedicineCheck = findViewById(R.id.idRbMedicineCheck);
-        mTvMedicineTime = findViewById(R.id.idTvMedicineTime);
-        mTvMedicineName = findViewById(R.id.idTvMedicineName);
-        mTvMedicineDosage = findViewById(R.id.idTvMedicineDosage);
-        mBtnTakeMedicine = findViewById(R.id.idBtnTakeMedicine);
+        mLlMedicinesToday = findViewById(R.id.idLlMedicinesToday);
         mCardAppointment = findViewById(R.id.idCardAppointment);
+        mTvAppointmentAlert = findViewById(R.id.idTvAppointmentAlert);
+        mTvAppointmentDetails = findViewById(R.id.idTvAppointmentDetails);
+        mTvAppointmentLocation = findViewById(R.id.idTvAppointmentLocation);
         mTvMedicineCounter = findViewById(R.id.idTvMedicineCounter);
         mCustomBottomNav = findViewById(R.id.idCustomBottomNav);
         mTvUserName = findViewById(R.id.idTvUserName);
 
-
         Object[] aRelevant = {
                 mTvCurrentDate, mBtnEmergency,
-                mCardMedication, mRbMedicineCheck,
-                mTvMedicineTime, mTvMedicineName, mTvMedicineDosage,
-                mBtnTakeMedicine, mCardAppointment, mTvMedicineCounter,
+                mLlMedicinesToday, mCardAppointment,
+                mTvAppointmentAlert, mTvAppointmentDetails, mTvAppointmentLocation,
+                mTvMedicineCounter,
                 mCustomBottomNav, mTvUserName
         };
 
@@ -206,52 +289,9 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
         }
-        // mostra a data atual
+
         mTvCurrentDate.setText(mUtil.dataDeHoje());
-
-        // definição dos comportamentos (listeners)
         mBtnEmergency.setOnClickListener(mBtnClickHandler);
-        mBtnTakeMedicine.setOnClickListener(mBtnClickHandler);
-
-        mRbMedicineCheck.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View pView) {
-                boolean bChecked = mRbMedicineCheck.isChecked();
-                String msg = String.format(
-                        "Medicamento checado: " + bChecked
-                );
-                mUtil.fb(msg);
-            }
-        });
-
-        mCardMedication.setOnLongClickListener(new View.OnLongClickListener() {
-            @Override
-            public boolean onLongClick(View pView) {
-                boolean bNovoEstado = !mCardMedication.isChecked();
-                mCardMedication.setChecked(bNovoEstado);
-                return true;
-            }
-        });
-
         BottomNav.setup(this, mCustomBottomNav, R.id.idNavHome);
-        carregarDadosMock();
-    } // init
-
-    void carregarDadosMock() {
-        mListaMedicamentosMock = new ArrayList<>();
-
-        mListaMedicamentosMock.add(new Medicamento("08:00", "Losartana", "50 mg — 1 comprimido", false));
-        mListaMedicamentosMock.add(new Medicamento("12:00", "Paracetamol", "750 mg — 1 comprimido", false));
-
-        if (!mListaMedicamentosMock.isEmpty()) {
-            Medicamento med = mListaMedicamentosMock.get(0);
-            mTvMedicineTime.setText(med.mHora);
-            mTvMedicineName.setText(med.mNome);
-            mTvMedicineDosage.setText(med.mDosagem);
-            mIsTomado = med.mTomado;
-            atualizarEstadoRemedio();
-        }
-
-        atualizarContador();
-    }
-} // MainActivity
+    }//init
+}//class MainActivity

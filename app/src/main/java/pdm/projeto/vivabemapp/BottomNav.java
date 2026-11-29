@@ -1,3 +1,4 @@
+// BottomNav.java
 package pdm.projeto.vivabemapp;
 
 import android.content.Intent;
@@ -16,6 +17,10 @@ import java.util.List;
 
 public class BottomNav {
 
+    /*
+    monta a barra de baixo a partir de bottom_nav_menu
+    o separador selecionado é a activity atual
+     */
     public static void setup(AppCompatActivity activity, LinearLayout container, int selectedItemId) {
         PopupMenu popupMenu = new PopupMenu(activity, container);
         activity.getMenuInflater().inflate(R.menu.bottom_nav_menu, popupMenu.getMenu());
@@ -75,10 +80,10 @@ public class BottomNav {
                     }
                     itemView.setSelected(true);
                 }
-            });
+            });//onClick
 
             tabs.add(itemView);
             container.addView(itemView);
         }
-    }
-}
+    }//setup
+}//class BottomNav

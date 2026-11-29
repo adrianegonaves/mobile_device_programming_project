@@ -13,19 +13,13 @@
 
     <!-- Seção de Remédios -->
     <string name="section_medicines">Remédios de hoje</string>
-    <string name="medicine_time_1">08:00</string>
-    <string name="medicine_name_1">Losartana</string>
-    <string name="medicine_dosage_1">50 mg - 1 comprimido</string>
+    <string name="str_msg_medicine_not_saved">Não foi possível salvar o remédio</string>
 
     <!-- Seção de Consultas -->
     <string name="str_my_appointments">Minhas Consultas</string>
     <string name="str_btn_schedule_appointment">Marcar consulta</string>
     <string name="str_label_upcoming">Próximas</string>
     <string name="str_no_appointment">Nenhuma consulta marcada</string>
-    <string name="str_appointment_specialty">Cardiologista</string>
-    <string name="str_appointment_doctor">Dr. Exemplo</string>
-    <string name="str_appointment_when">Segunda-feira, 21 de setembro de 2026 04:00</string>
-    <string name="str_appointment_place">Clínica da cidade — Sala 3</string>
     <string name="str_delete_appointment">Excluir consulta</string>
     <string name="str_msg_medicine_deleted">Remédio excluído</string>
     <string name="str_msg_appointment_deleted">Consulta excluída</string>
@@ -115,4 +109,9 @@
     <string name="str_label_unit">Unidade</string>
     <string name="str_hint_dose">Ex.: 2 gotas</string>
     <string name="str_title_dose">Selecione a dose</string>
+
+    <string name="str_canal_alarme">Alarme do remédio</string>
+    <string name="str_hora_do_remedio">Hora do remédio</string>
+    <string name="str_ja_tomei">Já tomei</string>
+    <string name="str_dispensar">Dispensar</string>
 </resources>

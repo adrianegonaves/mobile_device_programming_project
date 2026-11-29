@@ -1,3 +1,4 @@
+// SplashActivity.java
 package pdm.projeto.vivabemapp;
 
 import android.content.Intent;
@@ -21,6 +22,6 @@ public class SplashActivity extends AppCompatActivity {
                 startActivity(intent);
                 finish(); // Impede voltar à splash ao clicar no botão "Retroceder"
             }
-        }, 2500);
-    }
-}
+        }, 2500);//postDelayed
+    }//onCreate
+}//class SplashActivity

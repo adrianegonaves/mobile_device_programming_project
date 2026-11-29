@@ -1,3 +1,4 @@
+// OnboardingActivity.java
 package pdm.projeto.vivabemapp;
 
 import android.content.Intent;
@@ -24,13 +25,13 @@ public class OnboardingActivity extends AppCompatActivity {
                 startActivity(intent);
                 finish();
             }
-        });
+        });//btnEntrar
 
         btnCriarConta.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 // Futuramente abrirá RegisterActivity
             }
-        });
-    }
-}
+        });//btnCriarConta
+    }//onCreate
+}//class OnboardingActivity

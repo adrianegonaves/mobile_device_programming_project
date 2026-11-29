@@ -1,3 +1,4 @@
+// MyAppointmentActivity.java
 package pdm.projeto.vivabemapp;
 
 import android.content.Intent;
@@ -38,7 +39,7 @@ public class MyAppointmentActivity extends AppCompatActivity {
             if (bSchedule) actionScheduleAppointment();
             if (bEmptySchedule) actionScheduleAppointment();
         }
-    };
+    };//mBtnHandler
 
     void actionScheduleAppointment() {
         Intent goForm = new Intent(
