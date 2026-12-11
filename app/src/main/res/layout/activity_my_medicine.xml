@@ -33,7 +33,7 @@
                     android:layout_width="64dp"
                     android:layout_height="64dp"
                     android:src="@drawable/perfil"
-                    android:contentDescription="Foto do usuário"
+                    android:contentDescription="@string/str_cd_user_photo"
                     android:scaleType="centerCrop" />
 
                 <LinearLayout
@@ -90,7 +90,7 @@
                     android:id="@+id/idTvMyMedicinesTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Meus Remédios"
+                    android:text="@string/str_my_medicines"
                     android:textColor="@color/black"
                     android:textSize="24sp"
                     android:textStyle="bold" />
@@ -102,7 +102,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
                 android:layout_marginBottom="16dp"
-                android:text="Adicionar remédio"
+                android:text="@string/str_btn_add_medicine"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="16sp"
@@ -115,76 +115,11 @@
                 app:iconTint="@color/white" />
 
 
-            <!-- Card de Medicamento -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/idCardMedication"
+            <LinearLayout
+                android:id="@+id/idLlMedicines"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="8dp"
-                android:checkable="true"
-                app:cardCornerRadius="6dp"
-                app:checkedIconEnabled="false"
-                app:strokeColor="@color/grey_3"
-                app:strokeWidth="1dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="12dp">
-
-                    <!-- Informações do Remédio -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/idTvMedicineTime"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Vitamina D"
-                            android:textColor="@color/black"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/idTvMedicineDosage"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="2 gotas"
-                            android:textColor="@color/grey_1"
-                            android:textSize="12sp" />
-                        <Button
-                            android:id="@+id/idBtnTakeMedicine"
-                            android:layout_width="wrap_content"
-                            android:layout_height="38dp"
-                            android:paddingHorizontal="16dp"
-                            android:radius="50dp"
-                            android:text="8:00"
-                            android:textAllCaps="false"
-                            android:textColor="@color/white"
-                            android:textSize="12sp"
-                            app:backgroundTint="@color/primary"
-                            app:icon="@drawable/ic_clock"/>
-                    </LinearLayout>
-                    <!-- Botão de Excluir -->
-                    <ImageButton
-                        android:id="@+id/idIbDeleteMedicine"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:background="@drawable/bg_circle_primary"
-                        android:contentDescription="Excluir remédio"
-                        android:padding="9dp"
-                        android:scaleType="centerInside"
-                        android:src="@drawable/ic_trash"
-                        app:tint="@color/white" />
-
-
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                android:orientation="vertical" />
 
 
         </LinearLayout>

@@ -1,3 +1,4 @@
+// RespondYMD.java
 package pdm.projeto.vivabemapp;
 import android.content.Intent;
 import android.os.Bundle;
@@ -27,7 +28,7 @@ public class RespondYMD extends AppCompatActivity {
             );
             mNpDay.setMaxValue(dMax);
         }
-    };
+    };//mNpHandler
 
 
     public static final String KEY_Y = "KEY_Y";
@@ -47,7 +48,7 @@ public class RespondYMD extends AppCompatActivity {
             if (bConfirm) handleConfirmResult();
             if (bCancel) handleCancelResult();
         }
-    };
+    };//mBtnHandler
 
     void handleConfirmResult(){
         Intent intentData = new Intent();
@@ -88,7 +89,7 @@ public class RespondYMD extends AppCompatActivity {
         });
 
         init();
-    }
+    }//onCreate
 
     void init(){
         mNpYear = findViewById(R.id.idNPYear);
@@ -100,7 +101,7 @@ public class RespondYMD extends AppCompatActivity {
         mBtnConfirm = findViewById(R.id.idBtnConfirm);
         mBtnCancel = findViewById(R.id.idBtnCancel);
 
-        // Behaviours
+        // comportamentos
         mBtnConfirm.setOnClickListener(mBtnHandler);
         mBtnCancel.setOnClickListener(mBtnHandler);
 
@@ -113,9 +114,9 @@ public class RespondYMD extends AppCompatActivity {
         mNpDay.setOnValueChangedListener(
                 mNpHandler
         );
-    }
+    }//init
 
-    // TODO : put it in AmUtil
+    // TODO : passar para o VivaBemUtil
     Map<String, Integer> currentYMD (){
         Map<String, Integer> ret = new HashMap<>();
         Calendar c = Calendar.getInstance();
@@ -146,4 +147,4 @@ public class RespondYMD extends AppCompatActivity {
         mNpDay.setMaxValue(31);
         mNpDay.setValue(dictYMD.get("D"));
     }//initNumberPickers
-}
+}//class RespondYMD

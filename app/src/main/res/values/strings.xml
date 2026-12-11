@@ -13,19 +13,13 @@
 
     <!-- Seção de Remédios -->
     <string name="section_medicines">Remédios de hoje</string>
-    <string name="medicine_time_1">08:00</string>
-    <string name="medicine_name_1">Losartana</string>
-    <string name="medicine_dosage_1">50 mg - 1 comprimido</string>
+    <string name="str_msg_medicine_not_saved">Não foi possível salvar o remédio</string>
 
     <!-- Seção de Consultas -->
     <string name="str_my_appointments">Minhas Consultas</string>
     <string name="str_btn_schedule_appointment">Marcar consulta</string>
     <string name="str_label_upcoming">Próximas</string>
     <string name="str_no_appointment">Nenhuma consulta marcada</string>
-    <string name="str_appointment_specialty">Cardiologista</string>
-    <string name="str_appointment_doctor">Dr. Exemplo</string>
-    <string name="str_appointment_when">Segunda-feira, 21 de setembro de 2026 04:00</string>
-    <string name="str_appointment_place">Clínica da cidade — Sala 3</string>
     <string name="str_delete_appointment">Excluir consulta</string>
     <string name="str_msg_medicine_deleted">Remédio excluído</string>
     <string name="str_msg_appointment_deleted">Consulta excluída</string>
@@ -115,4 +109,61 @@
     <string name="str_label_unit">Unidade</string>
     <string name="str_hint_dose">Ex.: 2 gotas</string>
     <string name="str_title_dose">Selecione a dose</string>
+
+    <string name="str_canal_alarme">Alarme do remédio</string>
+    <string name="str_hora_do_remedio">Hora do remédio</string>
+    <string name="str_ja_tomei">Já tomei</string>
+    <string name="str_dispensar">Dispensar</string>
+
+    <!-- Autenticação -->
+    <string name="str_login_title">Bem-vindo de volta!</string>
+    <string name="str_login_subtitle">Entre com seu e-mail e senha para acessar.</string>
+    <string name="str_signup_title">Cria a tua conta</string>
+    <string name="str_signup_subtitle">Começa a planejar a tua rotina.</string>
+    <string name="str_hint_email">Email</string>
+    <string name="str_hint_password">Palavra-passe</string>
+    <string name="str_hint_password_confirm">Confirmar palavra-passe</string>
+    <string name="str_hint_full_name">Nome completo</string>
+    <string name="str_btn_login">Entrar</string>
+    <string name="str_btn_signup">Criar Conta</string>
+    <string name="str_no_account">Não tens conta?</string>
+    <string name="str_register_link">Registrar</string>
+    <string name="str_has_account">Já tens conta?</string>
+    <string name="str_login_link">Entrar</string>
+    <string name="str_msg_fill_login">Informe o e-mail e a palavra-passe</string>
+    <string name="str_msg_login_invalid">E-mail ou palavra-passe incorretos</string>
+    <string name="str_msg_fill_signup">Preencha todos os campos</string>
+    <string name="str_msg_password_mismatch">As palavras-passe não coincidem</string>
+    <string name="str_msg_email_exists">Este e-mail já está registado</string>
+    <string name="str_msg_signup_not_saved">Não foi possível criar a conta</string>
+    <string name="str_msg_signup_ok">Conta criada com sucesso</string>
+    <string name="str_menu_item_exit">Sair</string>
+    <string name="str_msg_logout_ok">Sessão terminada</string>
+
+    <!-- Onboarding -->
+    <string name="str_onboarding_title">Vamos começar!</string>
+    <string name="str_onboarding_subtitle">O seu bem-estar para seus remédios e consultas.</string>
+    <string name="str_cd_onboarding_hero">Cuidados de saúde</string>
+
+    <!-- Remédios (telas) -->
+    <string name="str_my_medicines">Meus Remédios</string>
+    <string name="str_btn_add_medicine">Adicionar remédio</string>
+
+    <!-- Acessibilidade -->
+    <string name="str_cd_user_photo">Foto do usuário</string>
+    <string name="str_cd_logo_vivabem">Logótipo Viva Bem</string>
+
+    <!-- UI auxiliar -->
+    <string name="str_chevron">></string>
+    <string name="str_medicine_counter_empty">0 de 0</string>
+    <string name="str_medicine_counter_format">%1$d de %2$d</string>
+    <string name="str_time_hm_format">%1$02d:%2$02d</string>
+    <string name="str_frequency_format">%1$d / %2$s</string>
+    <string name="str_notification_medicine_detail">%1$s · %2$s</string>
+
+    <!-- Mensagens (toasts / erros) -->
+    <string name="str_msg_null_object">Objeto relevante encontrado nulo!</string>
+    <string name="str_msg_emergency_clicked">Botão de emergência clicado</string>
+    <string name="str_msg_medicine_taken">Medicamento marcado como TOMADO!</string>
+    <string name="str_msg_medicine_untaken">Medicamento desmarcado!</string>
 </resources>

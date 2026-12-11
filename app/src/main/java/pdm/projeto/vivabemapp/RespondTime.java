@@ -31,7 +31,7 @@ public class RespondTime extends AppCompatActivity {
             if (bConfirm) handleConfirmResult();
             if (bCancel) handleCancelResult();
         }
-    };
+    };//mBtnHandler
 
     void handleConfirmResult() {
         Intent intentData = new Intent();

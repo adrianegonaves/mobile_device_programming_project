@@ -32,7 +32,7 @@ public class RespondFrequency extends AppCompatActivity {
             if (bConfirm) handleConfirmResult();
             if (bCancel) handleCancelResult();
         }
-    };
+    };//mBtnHandler
 
     void handleConfirmResult() {
         Intent intentData = new Intent();

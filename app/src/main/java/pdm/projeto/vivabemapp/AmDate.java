@@ -1,13 +1,14 @@
+// AmDate.java
 package pdm.projeto.vivabemapp;
 
 import android.util.Log;
 
-import java.util.Calendar; // for the math between dates
+import java.util.Calendar; // para a conta entre datas
 
 public class AmDate {
     public final static String STAMP = "@AmDate";
     int mY, mM, mD;
-    Calendar mC; // synchronized with mY, mM, mD
+    Calendar mC; // sincronizado com mY, mM, mD
 
     @Override
     public String toString(){
@@ -49,7 +50,7 @@ public class AmDate {
                             AmDate.validMonth(m) &&
                             AmDate.validDay(y, m, d);
 
-            if (bValidDate){ // option: force the Exception when the date is not valid
+            if (bValidDate){ // opção: forçar a Exception quando a data não é válida
                 Calendar c = Calendar.getInstance();
                 c.set(Calendar.YEAR, y);
                 c.set(Calendar.MONTH, m-1);
@@ -67,7 +68,7 @@ public class AmDate {
             }
         }
         catch (Exception e){
-            // will happen for date "a-b-c", for example
+            // acontece, por exemplo, com a data "a-b-c"
             Log.e(
                     STAMP,
                     "Invalid date from string "+pYMD
@@ -84,18 +85,18 @@ public class AmDate {
         this.mM = pM; // 11
         this.mD = pD; // 2
 
-        // synchronize Calendar with the other data members
+        // sincroniza o Calendar com os outros membros
         this.mC = Calendar.getInstance();
         this.mC.set(Calendar.YEAR, mY);
 
-        // month in Calendar is 0-based
-        // so, to keep the synch with the natural
-        // representation, subtract 1
+        // o mês no Calendar começa em 0
+        // para ficar igual à representação natural,
+        // subtrai 1
         this.mC.set(Calendar.MONTH, mM-1);
 
         this.mC.set(Calendar.DAY_OF_MONTH, mD);
 
-        // TODO: check if the date is possible
+        // TODO: confirmar se a data é possível
     }//AmDate
 
     long distanceInDays(Calendar pC){

@@ -1,3 +1,4 @@
+// AddMedicineActivity.java
 package pdm.projeto.vivabemapp;
 
 import android.app.AlertDialog;
@@ -27,12 +28,10 @@ import java.util.Calendar;
 
 public class AddMedicineActivity extends AppCompatActivity {
 
-    public static final String KEY_NAME = "KEY_NAME";
-    public static final String KEY_DOSE = "KEY_DOSE";
-    public static final String KEY_TIME = "KEY_TIME";
 
     // membros de dados
     VivaBemUtil mUtil;
+    DBMedicamentos mDB;
     Button mBtnSaveMedicine;
     EditText mEtMedicineName;
     EditText mEtMedicineNote;
@@ -173,7 +172,7 @@ public class AddMedicineActivity extends AppCompatActivity {
             if (bDose) handleGetDose();
             if (bSave) actionSaveMedicine();
         }
-    };
+    };//mBtnHandler
 
     void actionSaveMedicine() {
         String name = mEtMedicineName.getText().toString().trim();
@@ -183,17 +182,26 @@ public class AddMedicineActivity extends AppCompatActivity {
             return;
         }
 
-        String dose = mTvDoseValue.getText().toString().trim();
-        String time = mTvTimeValue.getText().toString().trim();
-        boolean bDosePicked = !dose.equals(getString(R.string.str_pick_dose));
-        boolean bTimePicked = !time.equals(getString(R.string.str_pick_time));
+        boolean bDosePicked = !mTvDoseValue.getText().toString().trim()
+                .equals(getString(R.string.str_pick_dose));
+        boolean bTimePicked = !mTvTimeValue.getText().toString().trim()
+                .equals(getString(R.string.str_pick_time));
 
-        Intent data = new Intent();
-        data.putExtra(KEY_NAME, name);
-        if (bDosePicked) data.putExtra(KEY_DOSE, dose);
-        if (bTimePicked) data.putExtra(KEY_TIME, time);
+        String dose = "";
+        String hora = "";
+        if (bDosePicked) dose = mTvDoseValue.getText().toString().trim();
+        if (bTimePicked) hora = mTvTimeValue.getText().toString().trim();
 
-        setResult(RESULT_OK, data);
+        Medicamento m = new Medicamento(-1L, hora, name, dose, false);
+        long id = mDB.insertMedicamento(m);
+        boolean bSaved = id >= 0;
+        if (!bSaved) {
+            mUtil.fb(getString(R.string.str_msg_medicine_not_saved));
+            return;
+        }
+        m.mId = id;
+        AgendaAlarme agenda = new AgendaAlarme(this);
+        agenda.agendar(m);
         mUtil.fb(getString(R.string.str_msg_medicine_saved));
         finish();
     }//actionSaveMedicine
@@ -220,7 +228,7 @@ public class AddMedicineActivity extends AppCompatActivity {
     }//handleGetTime
 
     void receiveTime(int pH, int pMin) {
-        String hm = String.format("%02d:%02d", pH, pMin);
+        String hm = getString(R.string.str_time_hm_format, pH, pMin);
         mTvTimeValue.setText(hm);
     }//receiveTime
 
@@ -233,7 +241,7 @@ public class AddMedicineActivity extends AppCompatActivity {
     }//handleGetFrequency
 
     void receiveFrequency(int pQty, String pUnit) {
-        String text = String.format("%d / %s", pQty, pUnit);
+        String text = getString(R.string.str_frequency_format, pQty, pUnit);
         mTvFrequencyValue.setText(text);
     }//receiveFrequency
 
@@ -290,6 +298,7 @@ public class AddMedicineActivity extends AppCompatActivity {
 
     void init() {
         mUtil = new VivaBemUtil(this);
+        mDB = new DBMedicamentos(this);
         initDefaults();
 
         mEtMedicineName = findViewById(R.id.idEtMedicineName);
@@ -319,10 +328,7 @@ public class AddMedicineActivity extends AppCompatActivity {
 
         for (Object o : aRelevant) {
             if (o == null) {
-                String msg = String.format(
-                        "Objeto relevante encontrado nulo!"
-                );
-                mUtil.fb(msg);
+                mUtil.fb(getString(R.string.str_msg_null_object));
                 finish();
                 return;
             }

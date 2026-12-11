@@ -1,3 +1,4 @@
+// MyAppointmentActivity.java
 package pdm.projeto.vivabemapp;
 
 import android.content.Intent;
@@ -38,7 +39,7 @@ public class MyAppointmentActivity extends AppCompatActivity {
             if (bSchedule) actionScheduleAppointment();
             if (bEmptySchedule) actionScheduleAppointment();
         }
-    };
+    };//mBtnHandler
 
     void actionScheduleAppointment() {
         Intent goForm = new Intent(
@@ -122,10 +123,7 @@ public class MyAppointmentActivity extends AppCompatActivity {
 
         for (Object o : aRelevant) {
             if (o == null) {
-                String msg = String.format(
-                        "Objeto relevante encontrado nulo!"
-                );
-                mUtil.fb(msg);
+                mUtil.fb(getString(R.string.str_msg_null_object));
                 finish();
                 return;
             }

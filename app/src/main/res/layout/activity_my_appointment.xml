@@ -26,7 +26,7 @@
                     android:id="@+id/idIvUserPicture"
                     android:layout_width="64dp"
                     android:layout_height="64dp"
-                    android:contentDescription="Foto do usuário"
+                    android:contentDescription="@string/str_cd_user_photo"
                     android:scaleType="centerCrop"
                     android:src="@drawable/perfil" />
 
