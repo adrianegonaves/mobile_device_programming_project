@@ -14,10 +14,6 @@
         android:icon="@drawable/ic_calendar"
         android:title="@string/nav_appointments" />
     <item
-        android:id="@+id/idNavStock"
-        android:icon="@drawable/ic_box"
-        android:title="@string/nav_stock" />
-    <item
         android:id="@+id/idNavProfile"
         android:icon="@drawable/ic_person"
         android:title="@string/nav_profile" />

@@ -4,8 +4,13 @@ package pdm.projeto.vivabemapp;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
+
+import androidx.annotation.NonNull;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -62,6 +67,20 @@ public class MyProfileActivity extends AppCompatActivity {
         );
         startActivity(goForm);
     }//actionAddContact
+
+    /*
+    item Sair do menu de opções
+    limpa a sessão e volta para o login
+     */
+    void actionExit() {
+        SessionUtil.clearLogin(this);
+        mUtil.fb(getString(R.string.str_msg_logout_ok));
+
+        Intent goLogin = new Intent(this, LoginActivity.class);
+        goLogin.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(goLogin);
+        finish();
+    }//actionExit
 
     void actionDeleteContact(Contato pC) {
         mDB.deleteContato(pC.mId);
@@ -168,6 +187,22 @@ public class MyProfileActivity extends AppCompatActivity {
         showContatos();
     }//onResume
 
+    @Override
+    public boolean onCreateOptionsMenu(Menu pMenu) {
+        MenuInflater minf = this.getMenuInflater();
+        if (minf != null) {
+            minf.inflate(R.menu.my_menu, pMenu);
+        }
+        return super.onCreateOptionsMenu(pMenu);
+    }//onCreateOptionsMenu
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        boolean bExit = item.getItemId() == R.id.idMenuItemExit;
+        if (bExit) actionExit();
+        return super.onOptionsItemSelected(item);
+    }//onOptionsItemSelected
+
     void init() {
         mUtil = new VivaBemUtil(this);
         mDB = new DBPerfil(this);
@@ -196,10 +231,7 @@ public class MyProfileActivity extends AppCompatActivity {
 
         for (Object o : aRelevant) {
             if (o == null) {
-                String msg = String.format(
-                        "Objeto relevante encontrado nulo!"
-                );
-                mUtil.fb(msg);
+                mUtil.fb(getString(R.string.str_msg_null_object));
                 finish();
                 return;
             }

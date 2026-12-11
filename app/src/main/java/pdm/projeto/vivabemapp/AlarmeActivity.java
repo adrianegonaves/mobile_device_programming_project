@@ -52,7 +52,7 @@ public class AlarmeActivity extends AppCompatActivity {
      */
     void actionJaTomei() {
         marcarTomado();
-        mUtil.fb("Medicamento marcado como TOMADO!");
+        mUtil.fb(getString(R.string.str_msg_medicine_taken));
 
         Intent goHoje = new Intent(this, MainActivity.class);
         goHoje.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
@@ -173,7 +173,7 @@ public class AlarmeActivity extends AppCompatActivity {
         };
         for (Object o : aRelevant) {
             if (o == null) {
-                mUtil.fb("Objeto relevante encontrado nulo!");
+                mUtil.fb(getString(R.string.str_msg_null_object));
                 finish();
                 return;
             }
@@ -181,7 +181,7 @@ public class AlarmeActivity extends AppCompatActivity {
 
         boolean bTemId = getIntent() != null && getIntent().hasExtra(AgendaAlarme.KEY_ID);
         if (!bTemId) {
-            mUtil.fb("Objeto relevante encontrado nulo!");
+            mUtil.fb(getString(R.string.str_msg_null_object));
             finish();
             return;
         }

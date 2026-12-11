@@ -192,7 +192,7 @@ public class AddAppointmentActivity extends AppCompatActivity {
     }//handleGetTime
 
     void receiveTime(int pH, int pMin) {
-        String hm = String.format("%02d:%02d", pH, pMin);
+        String hm = getString(R.string.str_time_hm_format, pH, pMin);
         mTvTimeValue.setText(hm);
     }//receiveTime
 
@@ -253,10 +253,7 @@ public class AddAppointmentActivity extends AppCompatActivity {
 
         for (Object o : aRelevant) {
             if (o == null) {
-                String msg = String.format(
-                        "Objeto relevante encontrado nulo!"
-                );
-                mUtil.fb(msg);
+                mUtil.fb(getString(R.string.str_msg_null_object));
                 finish();
                 return;
             }

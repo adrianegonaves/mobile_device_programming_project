@@ -14,11 +14,18 @@ public class SplashActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
 
-        // Espera 2.5 segundos e avança para o Onboarding
+        // Espera 2.5 segundos e avança para a app (login ou início)
         new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
             @Override
             public void run() {
-                Intent intent = new Intent(SplashActivity.this, OnboardingActivity.class);
+                boolean bLogged = SessionUtil.isLoggedIn(SplashActivity.this);
+                Class<?> next;
+                if (bLogged) {
+                    next = MainActivity.class;
+                } else {
+                    next = OnboardingActivity.class;
+                }
+                Intent intent = new Intent(SplashActivity.this, next);
                 startActivity(intent);
                 finish(); // Impede voltar à splash ao clicar no botão "Retroceder"
             }

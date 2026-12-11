@@ -20,17 +20,16 @@ public class OnboardingActivity extends AppCompatActivity {
         btnEntrar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Avança para a MainActivity (ou futuramente LoginActivity)
-                Intent intent = new Intent(OnboardingActivity.this, MainActivity.class);
+                Intent intent = new Intent(OnboardingActivity.this, LoginActivity.class);
                 startActivity(intent);
-                finish();
             }
         });//btnEntrar
 
         btnCriarConta.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Futuramente abrirá RegisterActivity
+                Intent intent = new Intent(OnboardingActivity.this, SignupActivity.class);
+                startActivity(intent);
             }
         });//btnCriarConta
     }//onCreate

@@ -87,7 +87,7 @@ public class AddContactActivity extends AppCompatActivity {
 
         for (Object o : aRelevant) {
             if (o == null) {
-                mUtil.fb("Objeto relevante encontrado nulo!");
+                mUtil.fb(getString(R.string.str_msg_null_object));
                 finish();
                 return;
             }

@@ -18,6 +18,26 @@ import java.util.List;
 public class BottomNav {
 
     /*
+    o titulo na barra vem sempre de strings.xml
+    o PopupMenu a vezes deixa o title do menu como texto solto no xml
+     */
+    static int titleResForItem(int pItemId) {
+        if (pItemId == R.id.idNavHome) {
+            return R.string.nav_home;
+        }
+        if (pItemId == R.id.idNavMedicines) {
+            return R.string.nav_medicines;
+        }
+        if (pItemId == R.id.idNavAppointments) {
+            return R.string.nav_appointments;
+        }
+        if (pItemId == R.id.idNavProfile) {
+            return R.string.nav_profile;
+        }
+        return 0;
+    }//titleResForItem
+
+    /*
     monta a barra de baixo a partir de bottom_nav_menu
     o separador selecionado é a activity atual
      */
@@ -36,7 +56,12 @@ public class BottomNav {
             ImageView ivIcon = itemView.findViewById(R.id.idNavIcon);
             TextView tvTitle = itemView.findViewById(R.id.idNavTitle);
             ivIcon.setImageDrawable(menuItem.getIcon());
-            tvTitle.setText(menuItem.getTitle());
+            int titleRes = titleResForItem(menuItem.getItemId());
+            if (titleRes != 0) {
+                tvTitle.setText(activity.getString(titleRes));
+            } else {
+                tvTitle.setText(menuItem.getTitle());
+            }
 
             final int itemId = menuItem.getItemId();
             itemView.setSelected(itemId == selectedItemId);

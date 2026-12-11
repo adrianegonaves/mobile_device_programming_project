@@ -50,7 +50,9 @@ public class AlarmeReceiver extends BroadcastReceiver {
 
         String texto = nome;
         boolean bTemDose = dose.length() > 0;
-        if (bTemDose) texto = nome + " · " + dose;
+        if (bTemDose) {
+            texto = context.getString(R.string.str_notification_medicine_detail, nome, dose);
+        }
 
         NotificationCompat.Builder nb = new NotificationCompat.Builder(context, AgendaAlarme.CANAL);
         nb.setSmallIcon(R.drawable.ic_pill);

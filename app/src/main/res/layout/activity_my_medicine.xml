@@ -33,7 +33,7 @@
                     android:layout_width="64dp"
                     android:layout_height="64dp"
                     android:src="@drawable/perfil"
-                    android:contentDescription="Foto do usuário"
+                    android:contentDescription="@string/str_cd_user_photo"
                     android:scaleType="centerCrop" />
 
                 <LinearLayout
@@ -90,7 +90,7 @@
                     android:id="@+id/idTvMyMedicinesTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Meus Remédios"
+                    android:text="@string/str_my_medicines"
                     android:textColor="@color/black"
                     android:textSize="24sp"
                     android:textStyle="bold" />
@@ -102,7 +102,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
                 android:layout_marginBottom="16dp"
-                android:text="Adicionar remédio"
+                android:text="@string/str_btn_add_medicine"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="16sp"

@@ -29,7 +29,7 @@
                     android:id="@+id/idIvUserPicture"
                     android:layout_width="64dp"
                     android:layout_height="64dp"
-                    android:contentDescription="Foto do usuário"
+                    android:contentDescription="@string/str_cd_user_photo"
                     android:scaleType="centerCrop"
                     android:src="@drawable/perfil" />
 
@@ -84,7 +84,7 @@
                     android:id="@+id/idTvMyMedicinesTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Meus Remédios"
+                    android:text="@string/str_my_medicines"
                     android:textColor="@color/black"
                     android:textSize="24sp"
                     android:textStyle="bold" />
@@ -174,7 +174,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text=">"
+                            android:text="@string/str_chevron"
                             android:textColor="@color/grey_2" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -224,7 +224,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text=">"
+                            android:text="@string/str_chevron"
                             android:textColor="@color/grey_2" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -280,7 +280,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text=">"
+                            android:text="@string/str_chevron"
                             android:textColor="@color/grey_2" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -330,7 +330,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text=">"
+                            android:text="@string/str_chevron"
                             android:textColor="@color/grey_2" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>

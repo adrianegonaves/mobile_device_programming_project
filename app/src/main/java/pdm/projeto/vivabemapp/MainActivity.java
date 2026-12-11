@@ -59,10 +59,7 @@ public class MainActivity extends AppCompatActivity {
     };//mBtnClickHandler
 
     void actionEmergency() {
-        String msg = String.format(
-                "Botão de emergência clicado"
-        );
-        mUtil.fb(msg);
+        mUtil.fb(getString(R.string.str_msg_emergency_clicked));
     }//actionEmergency
 
     void actionTakeMedicine(Medicamento pM) {
@@ -72,9 +69,9 @@ public class MainActivity extends AppCompatActivity {
         mostrarRemedioHoje();
 
         if (bNext) {
-            mUtil.fb("Medicamento marcado como TOMADO!");
+            mUtil.fb(getString(R.string.str_msg_medicine_taken));
         } else {
-            mUtil.fb("Medicamento desmarcado!");
+            mUtil.fb(getString(R.string.str_msg_medicine_untaken));
         }
     }//actionTakeMedicine
 
@@ -110,7 +107,7 @@ public class MainActivity extends AppCompatActivity {
 
     void atualizarContador() {
         if (mLista == null || mLista.isEmpty()) {
-            mTvMedicineCounter.setText("0 de 0");
+            mTvMedicineCounter.setText(getString(R.string.str_medicine_counter_empty));
             return;
         }
 
@@ -123,8 +120,9 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
-        String textoContador = tomados + " de " + totalMedicamentos;
-        mTvMedicineCounter.setText(textoContador);
+        mTvMedicineCounter.setText(
+                getString(R.string.str_medicine_counter_format, tomados, totalMedicamentos)
+        );
     }//atualizarContador
 
     /*
@@ -260,6 +258,7 @@ public class MainActivity extends AppCompatActivity {
         mDBConsultas = new DBConsultas(this);
         mAgenda = new AgendaAlarme(this);
 
+        // bindings
         mTvCurrentDate = findViewById(R.id.idTvCurrentDate);
         mBtnEmergency = findViewById(R.id.idBtnEmergency);
         mLlMedicinesToday = findViewById(R.id.idLlMedicinesToday);
@@ -281,10 +280,7 @@ public class MainActivity extends AppCompatActivity {
 
         for (Object o : aRelevant) {
             if (o == null) {
-                String msg = String.format(
-                        "Objeto relevante encontrado nulo!"
-                );
-                mUtil.fb(msg);
+                mUtil.fb(getString(R.string.str_msg_null_object));
                 finish();
                 return;
             }
